@@ -61,8 +61,16 @@ source artifacts:
 python -m consideration.replay --config config.yaml --journal journal/journal-YYYY-MM-DD.jsonl
 ```
 
-## Tests
+## Development checks
 
 ```text
 python -m unittest discover -s tests -t .
+ruff check .
+ruff format --check .
+python -m compileall -q consideration plugins tests
+git diff --check
 ```
+
+To apply formatting fixes, run `ruff format .` and re-run the checks. See
+[`docs/development.md`](docs/development.md) for the full workflow and
+[`docs/plugin-protocol.md`](docs/plugin-protocol.md) for the process protocol.

@@ -41,6 +41,9 @@ spawn/restart; an external pin is the operator's assertion for opaque packages.
 Runtime `plugin/describe` metadata must match the manifest's version, contract,
 hooks, and `read_only` flag. A read-only plugin may not write state.
 
+The stdio JSON-RPC lifecycle, framing, hook exchange, timeouts, cancellation,
+and shutdown behavior are described in the [plugin protocol guide](plugin-protocol.md).
+
 The former unused `plugins.directory` option has been removed; manifest paths
 are resolved relative to the config file and commands/cwd relative to the
 manifest. Plugin processes are trusted code, not sandboxed.
